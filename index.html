@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5d66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>ابتسامة الديرة — تطبيق عيادة أسنان (نسخة تجريبية)</title>
+<style>
+:root{--brand:#0b5d66;--brand2:#13808c;--mint:#e3f3f2;--gold:#c79a4b;--ink:#14282b;--mute:#667b7e;--line:#e2eaea;--bg:#f5f8f8;--card:#fff;--red:#b3402f;--green:#2c7a4b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:#dfe8e8;color:var(--ink);line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{max-width:440px;margin:0 auto;background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+#app.staff{max-width:980px}
+.demo{background:#14282b;color:#fff;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px}
+.demo button{color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:2px 10px;white-space:nowrap}
+header{background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+header .logo{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+header h1{font-size:17px;line-height:1.3}
+header small{opacity:.8;font-size:12px;display:block}
+header .sp{flex:1}
+header button{color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:4px 10px;font-size:13px}
+main{flex:1;padding:16px 16px 100px}
+h2{font-size:16px;margin:18px 0 10px}
+h2:first-child{margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0}
+.hero .muted{color:#ffffffcc}
+.muted{color:var(--mute);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--brand);color:#fff;border-radius:12px;padding:11px 18px;font-weight:600;text-decoration:none}
+.btn.full{width:100%}
+.btn.ghost{background:var(--card);color:var(--brand);border:1px solid var(--brand)}
+.btn.gold{background:var(--gold);color:#241a05}
+.btn.sm{padding:5px 12px;font-size:13px;border-radius:9px;font-weight:500}
+.btn.danger{background:var(--card);color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:start;width:100%}
+.tile.on,.pick.on{border-color:var(--brand);background:var(--mint)}
+.tile b{display:block;font-size:14px}
+.ico{font-size:24px}
+.pick{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:none}
+.price{font-weight:700;color:var(--brand);white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 14px;white-space:nowrap;text-align:center;font-size:13px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:disabled{opacity:.4}
+.chip b{display:block;font-size:18px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slots .chip{padding:8px 2px}
+.slots .chip:disabled{text-decoration:line-through}
+.steps{display:flex;gap:5px;margin-bottom:14px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--brand)}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.phone{direction:ltr;display:flex;gap:6px;align-items:center}
+.err{color:var(--red);font-size:13px;min-height:20px;margin-top:6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+dt{color:var(--mute)}
+dd{text-align:end;font-weight:600}
+bdi{white-space:nowrap}
+.badge{font-size:11px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--mint);color:var(--brand);white-space:nowrap}
+.badge.done{background:#e4f2e9;color:var(--green)}
+.badge.noshow,.badge.cancelled{background:#f8e6e3;color:var(--red)}
+.badge.chair{background:#f7eeda;color:#7a5a17}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--brand)}
+.jaw{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;direction:ltr;margin:4px 0}
+.tooth{font-size:9px;height:34px;border:1px solid var(--line);border-radius:6px 6px 10px 10px;background:#fff;padding:0}
+.tooth.d{background:#cfe8d8;border-color:var(--green)}
+.tooth.p{background:#f7e6bd;border-color:var(--gold)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav button{font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center}
+nav button span{font-size:20px}
+nav button.on{color:var(--brand);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stats .card{margin:0}
+.stats b{font-size:22px;display:block;color:var(--brand)}
+.appt{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center}
+.appt .time{font-weight:700;color:var(--brand)}
+.appt .acts{display:flex;gap:6px;align-items:center}
+.appt select{width:auto;padding:5px 8px;font-size:13px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:end center;z-index:5}
+.modal>div{background:var(--card);width:100%;max-width:440px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+.msg{background:#e7f6dc;border-radius:12px;padding:12px;white-space:pre-line;font-size:14px;margin:10px 0}
+.tick{width:68px;height:68px;border-radius:50%;background:var(--green);color:#fff;font-size:36px;display:grid;place-items:center;margin:10px auto}
+.center{text-align:center}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.appt{grid-template-columns:62px 1fr}.appt .acts{grid-column:1/-1;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+"use strict";
+let lang = "ar";
+const L = (a,e) => lang==="ar" ? a : e;
+const T = o => o[lang==="ar"?0:1];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kd = n => `${n.toFixed(3)} ${L("د.ك","KWD")}`;
+const DEPOSIT = 5;
+
+const SERVICES = {
+  check:{i:"🔍",n:["كشف واستشارة","Check-up & consultation"],p:10,s:"general",m:30},
+  clean:{i:"✨",n:["تنظيف الأسنان","Teeth cleaning"],p:20,s:"general",m:30},
+  fill:{i:"🦷",n:["حشوة تجميلية","Tooth-coloured filling"],p:25,s:"general",m:45},
+  white:{i:"💎",n:["تبييض الأسنان","Whitening"],p:90,s:"cosmetic",m:60},
+  root:{i:"🩺",n:["علاج العصب","Root canal"],p:80,s:"endo",m:60},
+  ortho:{i:"😁",n:["تقويم — استشارة","Braces consultation"],p:15,s:"ortho",m:30},
+  implant:{i:"🔩",n:["زراعة — استشارة","Implant consultation"],p:15,s:"implant",m:30},
+  kids:{i:"🧒",n:["أسنان الأطفال","Children's dentistry"],p:15,s:"kids",m:30}
+};
+const DOCTORS = [
+  {id:"d1",g:"f",n:["د. نورة (اسم تجريبي)","Dr. Noura (sample)"],t:["طب أسنان عام وتجميلي","General & cosmetic"],s:["general","cosmetic"]},
+  {id:"d2",g:"m",n:["د. فهد (اسم تجريبي)","Dr. Fahad (sample)"],t:["علاج العصب والزراعة","Endodontics & implants"],s:["endo","implant","general"]},
+  {id:"d3",g:"f",n:["د. دانة (اسم تجريبي)","Dr. Dana (sample)"],t:["أسنان الأطفال","Paediatric dentistry"],s:["kids","general"]},
+  {id:"d4",g:"m",n:["د. يوسف (اسم تجريبي)","Dr. Yousef (sample)"],t:["تقويم الأسنان","Orthodontics"],s:["ortho","cosmetic"]}
+];
+const TIMES = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30"];
+const RAMADAN_TIMES = ["11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","21:00","21:30","22:00","22:30","23:00","23:30"];
+const times = () => db.ramadan ? RAMADAN_TIMES : TIMES;
+const hours = () => db.ramadan ? `11–3 ${L("و","&")} 9–12` : `9–1 ${L("و","&")} 4–9`;
+const BRANCHES = {salmiya:["السالمية","Salmiya"],jahra:["الجهراء","Jahra"],fintas:["الفنطاس","Fintas"]};
+const INSURERS = {a:["شركة تأمين (أ) — تجريبية","Insurer A (sample)"],b:["شركة تأمين (ب) — تجريبية","Insurer B (sample)"]};
+const RELATIONS = {wife:["الزوجة","Wife"],husband:["الزوج","Husband"],son:["الابن","Son"],daughter:["الابنة","Daughter"],parent:["الوالد / الوالدة","Parent"]};
+const STATUS = {booked:["محجوز","Booked"],arrived:["وصل","Arrived"],chair:["على الكرسي","In chair"],done:["انتهى","Done"],noshow:["لم يحضر","No-show"],cancelled:["ملغي","Cancelled"]};
+
+/* ---------- التواريخ ---------- */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dateOf = s => new Date(s+"T12:00:00");
+const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const isOff = d => d.getDay()===5;               // الجمعة عطلة
+const workDays = (n,from=new Date()) => { const r=[]; for(let i=0;r.length<n;i++){const d=addDays(from,i); if(!isOff(d)) r.push(iso(d));} return r; };
+const fmt = (s,o) => dateOf(s).toLocaleDateString(lang==="ar"?"ar-KW-u-nu-latn-ca-gregory":"en-GB",o);
+const longDate = s => fmt(s,{weekday:"long",day:"numeric",month:"long"});
+const clock = t => { const [h,m]=t.split(":").map(Number); return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?L("ص","AM"):L("م","PM")}`; };
+const isPast = (day,t) => new Date(`${day}T${t}:00`) < new Date();
+
+/* ---------- البيانات (محفوظة على هذا الجهاز فقط) ---------- */
+const KEY = "deera-demo-v1";
+function seed(){
+  const days = workDays(4), names=["مريم (تجريبي)","عبدالله (تجريبي)","شيخة (تجريبي)","سالم (تجريبي)","حصة (تجريبي)","ناصر (تجريبي)","العنود (تجريبي)"];
+  const rows=[["09:00","check","d1","done"],["09:30","kids","d3","done"],["10:30","root","d2","chair"],["11:00","clean","d1","arrived"],["16:00","ortho","d4","booked"],["17:30","implant","d2","booked"],["19:00","white","d1","booked"]];
+  const appts = rows.map((r,i)=>({id:"s"+i,day:days[0],time:r[0],svc:r[1],doc:r[2],status:r[3],name:names[i],phone:"",paid:i%2?DEPOSIT:0,mine:false}));
+  appts.push({id:"mine1",day:days[2],time:"17:00",svc:"clean",doc:"d1",status:"booked",name:"",phone:"",paid:DEPOSIT,mine:true});
+  return {appts,me:{name:"",phone:""}};
+}
+let db;
+try{ db = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!db || !db.appts) db = seed();
+db.family = db.family || [];
+const save = () => { try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){} };
+
+const ui = {view:"patient",tab:"home",months:3,flow:null,staffDay:workDays(1)[0],staffDoc:"all",tooth:null};
+
+function taken(doc,day,time,skip){
+  if(db.appts.some(a=>a.id!==skip && a.doc===doc && a.day===day && a.time===time && a.status!=="cancelled")) return true;
+  let h=0; for(const c of doc+day+time) h=(h*31+c.charCodeAt(0))>>>0;   // مواعيد مشغولة وهمية
+  return h%5===0;
+}
+const free = (doc,day,time,skip) => !isPast(day,time) && !taken(doc,day,time,skip);
+const docOf = id => DOCTORS.find(d=>d.id===id);
+const upcoming = () => db.appts.filter(a=>a.mine && a.status==="booked" && !isPast(a.day,a.time)).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time));
+
+/* ---------- واجهة المريض ---------- */
+function apptCard(a,actions){
+  return `<div class="card"><div class="row between"><b>${T(SERVICES[a.svc].n)}</b><span class="badge ${a.status}">${T(STATUS[a.status])}</span></div>
+  <div class="muted">${T(docOf(a.doc).n)} · ${L("فرع","Branch")} ${T(BRANCHES[a.branch||"salmiya"])}</div><div>📅 ${longDate(a.day)} · ${clock(a.time)}</div>
+  ${a.forName?`<div class="muted">👨‍👩‍👧 ${L("الموعد لـ","For")} ${esc(a.forName)}</div>`:""}
+  ${a.ins?`<div class="muted">🛡️ ${T(INSURERS[a.ins])} — ${a.approved?L("تمت الموافقة","Approved"):L("بانتظار الموافقة","Awaiting approval")}</div>`:""}
+  ${a.paid?`<div class="muted">${L("عربون مدفوع (محاكاة)","Deposit paid (simulated)")}: ${kd(a.paid)}</div>`:""}
+  ${actions&&a===upcoming()[0]?(a.parked?`<div class="msg">🚗 ${L("بلّغنا الاستقبال إنك بالمواقف. انتظر بسيارتك لين نناديك.","Reception knows you're in the car park. Wait in your car until we call you.")}</div>`:`<button class="btn gold full" style="margin-top:10px" data-act="park" data-v="${a.id}">🚗 ${L("وصلت — أنا بالمواقف","I'm in the car park")}</button>`):""}
+  ${actions?`<div class="row wrap" style="margin-top:10px"><button class="btn sm" data-act="resched" data-v="${a.id}">${L("تغيير الموعد","Reschedule")}</button><button class="btn sm ghost" data-act="msg" data-v="${a.id}">${L("رسالة التأكيد","Confirmation")}</button><button class="btn sm danger" data-act="askCancel" data-v="${a.id}">${L("إلغاء","Cancel")}</button></div>`:""}</div>`;
+}
+function home(){
+  const n = upcoming()[0];
+  return `${db.ramadan?`<div class="card"><b>🌙 ${L("مبارك عليكم الشهر","Ramadan Mubarak")}</b><div class="muted">${L("دوام رمضان","Ramadan hours")}: ${hours()}</div></div>`:""}<div class="card hero"><div class="muted">${L("هلا والله 👋","Welcome 👋")}${db.me.name?" "+esc(db.me.name):""}</div>
+  ${n?`<h2 style="margin:4px 0">${L("موعدك القادم","Your next visit")}</h2><div>${T(SERVICES[n.svc].n)} — ${T(docOf(n.doc).n)}</div><div class="muted">${longDate(n.day)} · ${clock(n.time)}</div>`
+     :`<h2 style="margin:4px 0">${L("ابتسامتك تبدأ من هنا","Your smile starts here")}</h2><div class="muted">${L("احجز موعدك في أقل من دقيقة","Book in under a minute")}</div>`}
+  <button class="btn gold full" style="margin-top:12px" data-act="book">${L("احجز موعد جديد","Book an appointment")}</button></div>
+  <button class="pick" style="border-color:var(--gold)" data-act="bookSvc" data-v="kids"><span class="ico">🎉</span><span class="grow"><b>${L("هلا فبراير — أسبوع ابتسامة العيال","Hala February — Kids' smile week")}</b><br><span class="muted">${L("مثال لعرض موسمي · احجز لعيالك","Sample seasonal campaign · book for your kids")}</span></span></button>
+  <h2>${L("خدماتنا","Our services")}</h2><div class="grid">${Object.entries(SERVICES).map(([k,s])=>`<button class="tile" data-act="bookSvc" data-v="${k}"><span class="ico">${s.i}</span><b>${T(s.n)}</b><span class="muted">${L("من","from")} ${kd(s.p)}</span></button>`).join("")}</div>
+  <h2>${L("الأطباء","Our dentists")}</h2>${DOCTORS.map(d=>`<div class="card row"><div class="av">${d.n[1][4]}</div><div class="grow"><b>${T(d.n)}</b><div class="muted">${T(d.t)}</div></div></div>`).join("")}`;
+}
+function bookFlow(){
+  const f=ui.flow, titles=[L("اختر الخدمة","Choose a service"),L("اختر الطبيب","Choose a dentist"),L("اختر الموعد","Pick a time"),L("بياناتك","Your details"),L("تأكيد الحجز","Confirm")];
+  let h=`<div class="row between"><button class="btn sm ghost" data-act="back">${L("رجوع","Back")}</button><b>${titles[f.step]}</b><span class="muted">${f.step+1}/5</span></div><div class="steps" style="margin-top:10px">${titles.map((_,i)=>`<i class="${i<=f.step?"on":""}"></i>`).join("")}</div>`;
+  if(f.step===0) h+=Object.entries(SERVICES).map(([k,s])=>`<button class="pick" data-act="svc" data-v="${k}"><span class="ico">${s.i}</span><span class="grow"><b>${T(s.n)}</b><br><span class="muted">${s.m} ${L("دقيقة","min")}</span></span><span class="price">${kd(s.p)}</span></button>`).join("");
+  if(f.step===1){
+    const list=DOCTORS.filter(d=>d.s.includes(SERVICES[f.svc].s) && (f.g==="all"||d.g===f.g));
+    h+=`<label style="margin-top:0">📍 ${L("الفرع","Branch")}</label><div class="chips">${Object.entries(BRANCHES).map(([k,n])=>`<button class="chip ${f.branch===k?"on":""}" data-act="branch" data-v="${k}">${T(n)}</button>`).join("")}</div>`;
+    h+=`<div class="chips">${[["all",L("الكل","Any")],["f",L("طبيبة","Female")],["m",L("طبيب","Male")]].map(([k,n])=>`<button class="chip ${f.g===k?"on":""}" data-act="gender" data-v="${k}">${n}</button>`).join("")}</div>`;
+    h+=list.length?list.map(d=>`<button class="pick" data-act="doc" data-v="${d.id}"><span class="av">${d.n[1][4]}</span><span class="grow"><b>${T(d.n)}</b><br><span class="muted">${T(d.t)}</span></span></button>`).join("")
+      :`<div class="card muted">${L("لا يوجد حسب هذا الاختيار لهذه الخدمة.","No match for this service.")}</div>`;
+  }
+  if(f.step===2){
+    h+=`<div class="chips">${workDays(12).map(d=>`<button class="chip ${f.day===d?"on":""}" data-act="day" data-v="${d}">${fmt(d,{weekday:"short"})}<b>${dateOf(d).getDate()}</b>${fmt(d,{month:"short"})}</button>`).join("")}</div>`;
+    for(const [title,list] of [[db.ramadan?L("قبل الفطور","Before iftar"):L("الفترة الصباحية","Morning"),times().filter(t=>t<"16")],[db.ramadan?L("بعد الفطور","After iftar"):L("الفترة المسائية","Evening"),times().filter(t=>t>="16")]])
+      h+=`<h2>${title}</h2><div class="slots">${list.map(t=>`<button class="chip ${f.time===t?"on":""}" data-act="time" data-v="${t}" ${free(f.doc,f.day,t,f.edit)?"":"disabled"}>${clock(t)}</button>`).join("")}</div>`;
+    h+=`<div class="muted" style="margin:10px 0">${L("الجمعة عطلة","Closed on Fridays")}</div><button class="btn full" data-act="toDetails" ${f.time?"":"disabled"}>${f.edit?L("حفظ الموعد الجديد","Save new time"):L("التالي","Next")}</button>`;
+  }
+  if(f.step===3) h+=`<form id="details" class="card" novalidate>${!f.staff&&db.family.length?`<label style="margin-top:0">${L("الموعد لمن؟","Who is it for?")}</label><div class="chips">${[{id:"",name:L("أنا","Me")},...db.family].map(m=>`<button type="button" class="chip ${f.member===m.id?"on":""}" data-act="member" data-v="${m.id}">${esc(m.name)}</button>`).join("")}</div>`:""}<label for="nm">${L("الاسم","Name")}</label><input id="nm" value="${esc(f.name)}" autocomplete="name" maxlength="60">
+    <label for="ph">${L("رقم الموبايل","Mobile number")}</label><div class="phone"><b>+965</b><input id="ph" inputmode="numeric" maxlength="9" placeholder="5000 0000" value="${esc(f.phone)}"></div>
+    <div class="err" id="err" role="alert"></div><button class="btn full">${L("التالي","Next")}</button></form>`;
+  if(f.step===4){
+    const s=SERVICES[f.svc];
+    h+=`<div class="card"><dl><dt>${L("الخدمة","Service")}</dt><dd>${T(s.n)}</dd><dt>${L("الفرع","Branch")}</dt><dd>${T(BRANCHES[f.branch])}</dd><dt>${L("الطبيب","Dentist")}</dt><dd>${T(docOf(f.doc).n)}</dd><dt>${L("التاريخ","Date")}</dt><dd>${longDate(f.day)}</dd><dt>${L("الوقت","Time")}</dt><dd>${clock(f.time)}</dd><dt>${L("الاسم","Name")}</dt><dd>${esc(f.name)}</dd><dt>${L("السعر يبدأ من","Price from")}</dt><dd>${kd(s.p)}</dd></dl></div>`;
+    h+=f.staff?`<button class="btn full" data-act="confirm" data-v="0">${L("تسجيل الموعد","Save appointment")}</button>`
+      :`<button class="btn full" data-act="knet">${L("ادفع العربون كي نت","Pay deposit by KNET")} · ${kd(DEPOSIT)}</button><button class="btn ghost full" style="margin-top:8px" data-act="confirm" data-v="0">${L("الدفع في العيادة","Pay at the clinic")}</button><button class="btn ghost full" style="margin-top:8px" data-act="insure">🛡️ ${L("عندي تأمين صحي","I have health insurance")}</button>`;
+  }
+  return h;
+}
+function appts(){
+  const up=upcoming(), old=db.appts.filter(a=>a.mine && !up.includes(a));
+  return `<h2>${L("المواعيد القادمة","Upcoming")}</h2>${up.map(a=>apptCard(a,true)).join("")||`<div class="card center muted">${L("ما عندك مواعيد قادمة","No upcoming visits")}<br><button class="btn sm" data-act="book">${L("احجز الآن","Book now")}</button></div>`}
+  ${old.length?`<h2>${L("السابقة والملغاة","Past & cancelled")}</h2>${old.map(a=>apptCard(a)).join("")}`:""}`;
+}
+// التقسيم بالفلس حتى يبقى المجموع مطابقاً
+const split = (amount,n) => { const f=Math.round(amount*1000), q=Math.floor(f/n); return Array.from({length:n},(_,i)=>(i?q:f-q*(n-1))/1000); };
+const DONE={16:["حشوة تجميلية","Filling"],26:["حشوة تجميلية","Filling"]}, PLAN={36:["علاج عصب وتلبيسة","Root canal & crown"],47:["حشوة","Filling"]};
+function file(){
+  const jaw=a=>`<div class="jaw">${a.map(n=>`<button class="tooth ${DONE[n]?"d":PLAN[n]?"p":""}" data-act="tooth" data-v="${n}" aria-label="${L("سن","Tooth")} ${n}">${n}</button>`).join("")}</div>`;
+  const items=[[["حشوتان (16، 26)","Two fillings (16, 26)"],50,true],[["علاج عصب (36)","Root canal (36)"],80,false],[["تلبيسة زيركون (36)","Zirconia crown (36)"],120,false],[["حشوة (47)","Filling (47)"],25,false]];
+  const total=items.reduce((s,i)=>s+i[1],0), paid=items.filter(i=>i[2]).reduce((s,i)=>s+i[1],0), t=ui.tooth, info=t&&(DONE[t]||PLAN[t]);
+  return `<div class="card muted">${L("ملف تجريبي لتوضيح الفكرة — ليس ملف مريض حقيقي.","Sample record for illustration — not a real patient.")}</div>
+  <h2>${L("خريطة الأسنان","Dental chart")}</h2><div class="card">${jaw([18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28])}${jaw([48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38])}
+  <div class="muted">🟩 ${L("تم علاجه","Treated")} &nbsp; 🟨 ${L("ضمن الخطة","Planned")}</div><div><b>${t?`${L("سن","Tooth")} ${t}: ${info?T(info):L("لا توجد ملاحظات","No notes")}`:L("اضغط على أي سن","Tap a tooth")}</b></div></div>
+  <h2>${L("خطة العلاج والحساب","Treatment plan & balance")}</h2><div class="card">${items.map(i=>`<div class="row between"><span>${i[2]?"✅":"⏳"} ${T(i[0])}</span><span class="price">${kd(i[1])}</span></div>`).join("")}
+  <div class="bar"><i style="width:${paid/total*100}%"></i></div><dl><dt>${L("الإجمالي","Total")}</dt><dd>${kd(total)}</dd><dt>${L("المدفوع","Paid")}</dt><dd>${kd(paid)}</dd><dt>${L("المتبقي","Remaining")}</dt><dd>${kd(total-paid)}</dd></dl></div>
+  <h2>${L("قسّط المتبقي","Split the balance")}</h2><div class="card"><div class="chips">${[1,3,6].map(m=>`<button class="chip ${ui.months===m?"on":""}" data-act="months" data-v="${m}">${m===1?L("دفعة واحدة","One payment"):m+" "+L("دفعات","payments")}</button>`).join("")}</div>
+  <dl>${split(total-paid,ui.months).map((v,i)=>`<dt>${L("دفعة","Payment")} ${i+1}</dt><dd>${kd(v)}</dd>`).join("")}</dl><div class="muted">${L("مثال توضيحي — التقسيط حسب سياسة العيادة.","Illustration only — subject to clinic policy.")}</div></div>
+  <h2>${L("تعليمات بعد الحشوة","After a filling")}</h2><div class="card muted">${L("تجنّب الأكل حتى يزول أثر البنج. إذا استمر الألم أو شعرت أن الحشوة مرتفعة، تواصل مع العيادة.","Avoid eating until the numbness wears off. If pain persists or the bite feels high, contact the clinic.")}</div>`;
+}
+function more(){
+  return `<h2>${L("أفراد العائلة","Family members")}</h2><div class="card">${db.family.map(m=>`<div class="row between"><span>👤 ${esc(m.name)} <span class="muted">${T(RELATIONS[m.rel])}</span></span><button class="btn sm danger" data-act="delMember" data-v="${m.id}">${L("حذف","Remove")}</button></div>`).join("")||`<div class="muted">${L("أضف أهلك واحجز لهم من حسابك.","Add your family and book for them.")}</div>`}
+  <form id="famForm" novalidate><label for="fnm">${L("الاسم","Name")}</label><input id="fnm" maxlength="60"><label for="frel">${L("صلة القرابة","Relation")}</label><select id="frel">${Object.entries(RELATIONS).map(([k,v])=>`<option value="${k}">${T(v)}</option>`).join("")}</select><div class="err" id="ferr" role="alert"></div><button class="btn sm">+ ${L("إضافة","Add")}</button></form></div>
+  <h2>${L("العيادة","The clinic")}</h2><div class="card"><dl><dt>${L("العنوان","Address")}</dt><dd>${Object.values(BRANCHES).map(T).join(L("، ",", "))} ${L("(فروع تجريبية)","(sample)")}</dd><dt>${L("السبت – الخميس","Sat – Thu")}</dt><dd>${hours()}</dd><dt>${L("الجمعة","Friday")}</dt><dd>${L("عطلة","Closed")}</dd></dl></div>
+  <button class="btn full" data-act="contact">${L("📞 طوارئ الأسنان","📞 Dental emergency")}</button>
+  <h2>${L("لإدارة العيادة","For clinic staff")}</h2><button class="btn ghost full" data-act="view">${L("فتح لوحة الاستقبال","Open reception dashboard")}</button>
+  <button class="btn danger full" style="margin-top:8px" data-act="reset">${L("إعادة ضبط النسخة التجريبية","Reset demo data")}</button>`;
+}
+
+/* ---------- لوحة الاستقبال ---------- */
+function staff(){
+  const list=db.appts.filter(a=>a.day===ui.staffDay && (ui.staffDoc==="all"||a.doc===ui.staffDoc)).sort((a,b)=>a.time.localeCompare(b.time));
+  const live=list.filter(a=>a.status!=="cancelled"), count=s=>live.filter(a=>a.status===s).length;
+  const money=live.filter(a=>a.status!=="noshow").reduce((s,a)=>s+SERVICES[a.svc].p,0);
+  return `<div class="stats">${[[live.length,L("مواعيد اليوم المختار","Appointments")],[count("arrived")+count("chair"),L("داخل العيادة","In the clinic")],[count("noshow"),L("لم يحضر","No-shows")],[kd(money),L("دخل متوقع (من)","Expected revenue (min)")]].map(s=>`<div class="card"><b>${s[0]}</b><span class="muted">${s[1]}</span></div>`).join("")}</div>
+  <button class="btn sm ${db.ramadan?"gold":"ghost"}" style="margin-bottom:10px" data-act="ramadan" aria-pressed="${!!db.ramadan}">🌙 ${L("دوام رمضان","Ramadan hours")}: ${db.ramadan?L("مفعّل","On"):L("متوقف","Off")}</button>
+  <div class="chips">${workDays(7).map(d=>`<button class="chip ${ui.staffDay===d?"on":""}" data-act="sday" data-v="${d}">${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</button>`).join("")}</div>
+  <div class="row wrap between" style="margin-bottom:10px"><select id="sdoc" style="width:auto" aria-label="${L("الطبيب","Dentist")}"><option value="all">${L("كل الأطباء","All dentists")}</option>${DOCTORS.map(d=>`<option value="${d.id}" ${ui.staffDoc===d.id?"selected":""}>${T(d.n)}</option>`).join("")}</select><button class="btn sm" data-act="walkin">+ ${L("حجز من الاستقبال","New booking")}</button></div>
+  ${list.map(a=>`<div class="card appt"><div class="time">${clock(a.time)}</div><div><b>${esc(a.name)||L("مريض التطبيق (تجريبي)","App patient (sample)")}</b> ${a.paid?`<span class="badge done">${L("عربون","Deposit")}</span>`:""}${a.parked&&a.status==="booked"?`<span class="badge chair">🚗 ${L("بالمواقف","In car park")}</span>`:""} ${a.ins?`<span class="badge ${a.approved?"done":"chair"}">🛡️ ${a.approved?L("تأمين معتمد","Insurance approved"):L("تأمين بانتظار الموافقة","Insurance pending")}</span>`:""}<div class="muted">${T(BRANCHES[a.branch||"salmiya"])} · ${T(SERVICES[a.svc].n)} · ${T(docOf(a.doc).n)}${a.phone?` · <bdi dir="ltr">+965 ${esc(a.phone)}</bdi>`:""}</div></div>
+  <div class="acts">${a.ins&&!a.approved?`<button class="btn sm" data-act="approve" data-v="${a.id}">${L("اعتماد التأمين","Approve")}</button>`:""}<button class="btn sm ghost" data-act="msg" data-v="${a.id}">${L("تذكير","Remind")}</button><select data-status="${a.id}" aria-label="${L("الحالة","Status")}">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${a.status===k?"selected":""}>${T(v)}</option>`).join("")}</select></div></div>`).join("")||`<div class="card center muted">${L("لا توجد مواعيد في هذا اليوم","No appointments on this day")}</div>`}`;
+}
+
+/* ---------- الرسم ---------- */
+function render(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  const isStaff=ui.view==="staff", app=document.getElementById("app");
+  app.className=isStaff?"staff":"";
+  const body=ui.flow?bookFlow():isStaff?staff():{home,appts,file,more}[ui.tab]();
+  app.innerHTML=`<div class="demo"><span>${L("نسخة تجريبية — لا حجز ولا دفع حقيقي","Demo — no real bookings or payments")}</span><button data-act="view">${isStaff?L("تطبيق المريض","Patient app"):L("لوحة العيادة","Clinic view")}</button></div>
+  <header><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0b5d66" aria-hidden="true"><path d="M7 2C4 2 2.5 4.5 3 8c.4 2.600 1.5 3.500 2 6 .6 3.300 1 8 2.8 8 1.9 0 1.6-6 4.200-6s2.300 6 4.200 6c1.800 0 2.2-4.700 2.8-8 .5-2.500 1.6-3.400 2-6 .5-3.500-1-6-4-6-2 0-3 1.2-5 1.2S9 2 7 2z"/></svg></div>
+  <div><h1>${L("ابتسامة الديرة","Deera Smile")}</h1><small>${isStaff?L("لوحة الاستقبال","Reception dashboard"):L("عيادة أسنان · الكويت","Dental clinic · Kuwait")}</small></div><span class="sp"></span><button data-act="lang">${lang==="ar"?"English":"عربي"}</button></header>
+  <main>${body}</main>
+  ${isStaff||ui.flow?"":`<nav>${[["home","🏠",L("الرئيسية","Home")],["appts","📅",L("مواعيدي","Visits")],["file","🦷",L("ملفي","My file")],["more","☰",L("المزيد","More")]].map(([k,i,n])=>`<button class="${ui.tab===k?"on":""}" data-act="tab" data-v="${k}"><span>${i}</span>${n}</button>`).join("")}</nav>`}`;
+}
+const modal = h => { document.getElementById("modal").innerHTML = h?`<div class="modal" role="dialog" aria-modal="true"><div>${h}</div></div>`:""; };
+const closeBtn = () => `<button class="btn ghost full" style="margin-top:8px" data-act="close">${L("إغلاق","Close")}</button>`;
+function message(a){
+  return L(`هلا ${a.name||""}،\nتأكيد موعدك في عيادة ابتسامة الديرة (تجريبي):\n${SERVICES[a.svc].n[0]} مع ${docOf(a.doc).n[0]}\nفرع ${BRANCHES[a.branch||"salmiya"][0]}\n${longDate(a.day)} الساعة ${clock(a.time)}\nيرجى الحضور قبل الموعد بعشر دقائق.`,
+           `Hello ${a.name||""},\nYour appointment at Deera Smile (demo):\n${SERVICES[a.svc].n[1]} with ${docOf(a.doc).n[1]}\n${BRANCHES[a.branch||"salmiya"][1]} branch\n${longDate(a.day)} at ${clock(a.time)}\nPlease arrive 10 minutes early.`);
+}
+function startFlow(o={}){
+  const staffFlow=ui.view==="staff";
+  ui.flow={step:0,svc:null,doc:null,g:"all",branch:"salmiya",member:"",day:workDays(12).find(d=>times().some(t=>!isPast(d,t))),time:null,name:staffFlow?"":db.me.name,phone:staffFlow?"":db.me.phone,staff:staffFlow,edit:null,...o};
+}
+function finish(paid,ins){
+  const f=ui.flow;
+  if(!free(f.doc,f.day,f.time)){ f.step=2; f.time=null; modal(`<b>${L("هذا الموعد لم يعد متاحاً، اختر وقتاً آخر.","That slot is no longer available.")}</b>${closeBtn()}`); return render(); }
+  const a={id:"a"+Date.now(),day:f.day,time:f.time,svc:f.svc,doc:f.doc,status:"booked",name:f.name,phone:f.phone,paid,mine:!f.staff,branch:f.branch,forName:f.member?f.name:"",ins:ins||""};
+  db.appts.push(a); if(!f.staff) db.me={name:f.member?db.me.name:f.name,phone:f.phone}; else {ui.staffDay=f.day; ui.staffDoc="all";}
+  save(); ui.flow=null; ui.tab="appts"; render(); window.scrollTo(0,0);
+  modal(`<div class="center"><div class="tick">✓</div><h2>${L("تم تأكيد الحجز","Booking confirmed")}</h2></div><div class="msg">${esc(message(a))}</div>${paid?`<div class="muted center">${L("عربون (محاكاة)","Deposit (simulated)")}: ${kd(paid)}</div>`:""}${closeBtn()}`);
+}
+
+const ACT = {
+  lang:()=>{lang=lang==="ar"?"en":"ar";},
+  view:()=>{ui.view=ui.view==="staff"?"patient":"staff"; ui.flow=null; ui.tab="home";},
+  tab:v=>{ui.tab=v;},
+  book:()=>startFlow(),
+  walkin:()=>startFlow(),
+  bookSvc:v=>startFlow({svc:v,step:1}),
+  back:()=>{const f=ui.flow; if(f.step===0||f.edit) ui.flow=null; else {f.step--; }},
+  svc:v=>{Object.assign(ui.flow,{svc:v,step:1,doc:null,time:null});},
+  gender:v=>{ui.flow.g=v;},
+  doc:v=>{Object.assign(ui.flow,{doc:v,step:2,time:null});},
+  day:v=>{ui.flow.day=v; ui.flow.time=null;},
+  time:v=>{ui.flow.time=v;},
+  toDetails:()=>{
+    const f=ui.flow;
+    if(!f.edit){f.step=3; return;}
+    const a=db.appts.find(x=>x.id===f.edit); a.day=f.day; a.time=f.time; save(); ui.flow=null;
+    modal(`<div class="center"><div class="tick">✓</div><h2>${L("تم تغيير الموعد","Appointment moved")}</h2></div><div class="msg">${esc(message(a))}</div>${closeBtn()}`);
+  },
+  knet:()=>modal(`<h2>${L("محاكاة دفع كي نت","KNET payment simulation")}</h2><div class="card"><dl><dt>${L("المبلغ","Amount")}</dt><dd>${kd(DEPOSIT)}</dd></dl></div><p class="muted">${L("لا تُطلب أي بيانات بطاقة. في النسخة الفعلية يتم التحويل إلى صفحة بوابة الدفع المعتمدة للعيادة.","No card details are asked for. The live version redirects to the clinic's approved payment gateway.")}</p><button class="btn full" style="margin-top:10px" data-act="confirm" data-v="${DEPOSIT}">${L("محاكاة دفع ناجح","Simulate successful payment")}</button>${closeBtn()}`),
+  confirm:v=>{modal(); finish(Number(v));},
+  resched:v=>{const a=db.appts.find(x=>x.id===v); startFlow({step:2,svc:a.svc,doc:a.doc,edit:v});},
+  askCancel:v=>modal(`<h2>${L("تأكيد إلغاء الموعد؟","Cancel this appointment?")}</h2><p class="muted">${L("استرداد العربون حسب سياسة العيادة.","Deposit refunds follow clinic policy.")}</p><button class="btn danger full" data-act="cancel" data-v="${v}">${L("نعم، ألغِ الموعد","Yes, cancel it")}</button>${closeBtn()}`),
+  cancel:v=>{db.appts.find(x=>x.id===v).status="cancelled"; save(); modal();},
+  msg:v=>{const m=message(db.appts.find(x=>x.id===v));
+    // بدون رقم في الرابط: المستخدم يختار جهة الإرسال بنفسه
+    modal(`<h2>${L("رسالة واتساب","WhatsApp message")}</h2><div class="msg">${esc(m)}</div><a class="btn full" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">${L("فتح واتساب","Open WhatsApp")}</a>${closeBtn()}`);},
+  contact:()=>modal(`<h2>${L("طوارئ الأسنان","Dental emergency")}</h2><p>${L("هنا يُوضع رقم العيادة الحقيقي للاتصال المباشر.","The clinic's real phone number goes here.")}</p>${closeBtn()}`),
+  tooth:v=>{ui.tooth=v;},
+  sday:v=>{ui.staffDay=v;},
+  reset:()=>{db=seed(); db.family=[]; save(); ui.tab="home";},
+  branch:v=>{ui.flow.branch=v;},
+  member:v=>{const f=ui.flow, m=db.family.find(x=>x.id===v); f.member=v; f.name=m?m.name:db.me.name; f.phone=document.getElementById("ph").value;},
+  months:v=>{ui.months=Number(v);},
+  park:v=>{db.appts.find(x=>x.id===v).parked=true; save();},
+  approve:v=>{db.appts.find(x=>x.id===v).approved=true; save();},
+  ramadan:()=>{db.ramadan=!db.ramadan; save();},
+  delMember:v=>{db.family=db.family.filter(m=>m.id!==v); save();},
+  insure:()=>modal(`<h2>${L("اختر شركة التأمين","Choose your insurer")}</h2>${Object.entries(INSURERS).map(([k,n])=>`<button class="pick" data-act="confirmIns" data-v="${k}">🛡️ <b>${T(n)}</b></button>`).join("")}<p class="muted">${L("العيادة تطلب الموافقة من الشركة قبل موعدك. التغطية حسب وثيقتك.","The clinic requests approval before your visit. Cover depends on your policy.")}</p>${closeBtn()}`),
+  confirmIns:v=>{modal(); finish(0,v);},
+  close:()=>modal()
+};
+const KEEP_SCROLL = ["branch","member","months","park","approve","delMember","gender","day","time","tooth","sday","msg","askCancel","knet","contact","close"];
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b||b.disabled) return;
+  const act=b.dataset.act, strip=document.querySelector(".chips"), x=strip?strip.scrollLeft:0;
+  ACT[act](b.dataset.v);
+  if(["msg","askCancel","knet","contact","insure","close"].includes(act)) return;
+  if(act!=="confirm" && act!=="confirmIns") render();
+  if(KEEP_SCROLL.includes(act)){ const s=document.querySelector(".chips"); if(s) s.scrollLeft=x; }
+  else window.scrollTo(0,0);
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="sdoc"){ui.staffDoc=e.target.value; render();}
+  const id=e.target.dataset.status;
+  if(id){db.appts.find(a=>a.id===id).status=e.target.value; save(); render();}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="famForm"){
+    const n=document.getElementById("fnm").value.trim();
+    if(n.length<2) return document.getElementById("ferr").textContent=L("اكتب الاسم","Enter a name");
+    db.family.push({id:"f"+Date.now(),name:n,rel:document.getElementById("frel").value}); save(); return render();
+  }
+  const name=document.getElementById("nm").value.trim();
+  const phone=document.getElementById("ph").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s/g,"");
+  const err=document.getElementById("err");
+  if(name.length<2) return err.textContent=L("اكتب الاسم","Enter your name");
+  if(!/^[4569]\d{7}$/.test(phone)) return err.textContent=L("رقم كويتي من 8 أرقام يبدأ بـ 4 أو 5 أو 6 أو 9","8-digit Kuwaiti number starting 4, 5, 6 or 9");
+  Object.assign(ui.flow,{name,phone,step:4}); render();
+});
+render();
+</script>
+</body>
+</html>
