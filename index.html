@@ -270,7 +270,7 @@ function render(){
   const isStaff=ui.view==="staff", app=document.getElementById("app");
   app.className=isStaff?"staff":"";
   const body=ui.flow?bookFlow():isStaff?staff():{home,appts,file,more}[ui.tab]();
-  app.innerHTML=`<div class="demo"><span>${L("نسخة تجريبية — لا حجز ولا دفع حقيقي","Demo — no real bookings or payments")}</span><button data-act="view">${isStaff?L("تطبيق المريض","Patient app"):L("لوحة العيادة","Clinic view")}</button></div>
+  app.innerHTML=`<div class="demo"><span>${L("عرض للفكرة — بعض المزايا غير متوفرة في النسخة الحالية","Concept demo — some features are not in the current version")}</span><button data-act="view">${isStaff?L("تطبيق المريض","Patient app"):L("لوحة العيادة","Clinic view")}</button></div>
   <header><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#0b5d66" aria-hidden="true"><path d="M7 2C4 2 2.5 4.5 3 8c.4 2.600 1.5 3.500 2 6 .6 3.300 1 8 2.8 8 1.9 0 1.6-6 4.200-6s2.300 6 4.200 6c1.800 0 2.2-4.700 2.8-8 .5-2.500 1.6-3.400 2-6 .5-3.500-1-6-4-6-2 0-3 1.2-5 1.2S9 2 7 2z"/></svg></div>
   <div><h1>${L("ابتسامة الديرة","Deera Smile")}</h1><small>${isStaff?L("لوحة الاستقبال","Reception dashboard"):L("عيادة أسنان · الكويت","Dental clinic · Kuwait")}</small></div><span class="sp"></span><button data-act="lang">${lang==="ar"?"English":"عربي"}</button></header>
   <main>${body}</main>
@@ -314,7 +314,7 @@ const ACT = {
     const a=db.appts.find(x=>x.id===f.edit); a.day=f.day; a.time=f.time; save(); ui.flow=null;
     modal(`<div class="center"><div class="tick">✓</div><h2>${L("تم تغيير الموعد","Appointment moved")}</h2></div><div class="msg">${esc(message(a))}</div>${closeBtn()}`);
   },
-  knet:()=>modal(`<h2>${L("محاكاة دفع كي نت","KNET payment simulation")}</h2><div class="card"><dl><dt>${L("المبلغ","Amount")}</dt><dd>${kd(DEPOSIT)}</dd></dl></div><p class="muted">${L("لا تُطلب أي بيانات بطاقة. في النسخة الفعلية يتم التحويل إلى صفحة بوابة الدفع المعتمدة للعيادة.","No card details are asked for. The live version redirects to the clinic's approved payment gateway.")}</p><button class="btn full" style="margin-top:10px" data-act="confirm" data-v="${DEPOSIT}">${L("محاكاة دفع ناجح","Simulate successful payment")}</button>${closeBtn()}`),
+  knet:()=>modal(`<h2>${L("محاكاة دفع كي نت","KNET payment simulation")}</h2><div class="card"><dl><dt>${L("المبلغ","Amount")}</dt><dd>${kd(DEPOSIT)}</dd></dl></div><p class="muted">${L("لا تُطلب أي بيانات بطاقة. الدفع أونلاين غير متوفر في النسخة الحالية، ويضاف باتفاق مستقل.","No card details are asked for. Online payment is not in the current version and would be a separate add-on.")}</p><button class="btn full" style="margin-top:10px" data-act="confirm" data-v="${DEPOSIT}">${L("محاكاة دفع ناجح","Simulate successful payment")}</button>${closeBtn()}`),
   confirm:v=>{modal(); finish(Number(v));},
   resched:v=>{const a=db.appts.find(x=>x.id===v); startFlow({step:2,svc:a.svc,doc:a.doc,edit:v});},
   askCancel:v=>modal(`<h2>${L("تأكيد إلغاء الموعد؟","Cancel this appointment?")}</h2><p class="muted">${L("استرداد العربون حسب سياسة العيادة.","Deposit refunds follow clinic policy.")}</p><button class="btn danger full" data-act="cancel" data-v="${v}">${L("نعم، ألغِ الموعد","Yes, cancel it")}</button>${closeBtn()}`),
